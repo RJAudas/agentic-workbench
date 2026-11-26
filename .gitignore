@@ -1,0 +1,7 @@
+node_modules/
+.aew/
+.env
+.env.*
+coverage/
+**/bin/
+**/obj/

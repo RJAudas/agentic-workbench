@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "test-impact",
+  "type": "object",
+  "properties": {
+    "impacted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "existingChecks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "proposedCases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gap": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "existingChecks",
+          "proposedCases",
+          "rationale",
+          "gap"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "impacted",
+    "uncertainty"
+  ],
+  "additionalProperties": false
+}

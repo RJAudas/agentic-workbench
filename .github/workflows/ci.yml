@@ -1,0 +1,41 @@
+name: MVP checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mvp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Install pinned tools and dependencies
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+      - name: Type check and validate bundled skills
+        run: |
+          pnpm typecheck
+          pnpm aew skills list --json
+      - name: Build and configure the offline validation image
+        run: |
+          docker build -t aew-validation:local infra/validation
+          image="$(docker image inspect aew-validation:local --format '{{.Id}}')"
+          printf 'AEW_TEST_VALIDATION_IMAGE=%s\n' "$image" >> "$GITHUB_ENV"
+          pnpm setup:sample
+          pnpm aew init --validation-image "$image"
+          pnpm aew doctor
+      - name: Run acceptance and container tests
+        run: pnpm test
+      - name: Run golden evals with container validation
+        run: pnpm aew eval --container --json

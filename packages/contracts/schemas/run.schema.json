@@ -1,0 +1,450 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "run",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "CREATED",
+        "PLANNING",
+        "PLAN_READY",
+        "APPROVAL_PENDING",
+        "IMPLEMENTING",
+        "VALIDATING",
+        "REVIEW_READY",
+        "COMPLETE",
+        "DENIED",
+        "CANCELLED",
+        "FAILED"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "plan-only",
+        "implementation"
+      ]
+    },
+    "repository": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "branch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "sha",
+        "branch"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "sourceId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "title",
+        "sourceId"
+      ],
+      "additionalProperties": false
+    },
+    "configHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "adapter": {
+          "type": "string"
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "settingsHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "adapter",
+        "modelId",
+        "settingsHash"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "maxFiles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "maxContextBytes": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2000000
+        },
+        "maxLogBytes": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 1000000
+        },
+        "maxEditBytes": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 1000000
+        },
+        "maxSteps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "modelTimeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 300000
+        },
+        "toolTimeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900000
+        },
+        "maxOutputTokens": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 32000
+        },
+        "maxCostUsd": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "maxFiles",
+        "maxContextBytes",
+        "maxLogBytes",
+        "maxEditBytes",
+        "maxSteps",
+        "modelTimeoutMs",
+        "toolTimeoutMs",
+        "maxOutputTokens",
+        "maxCostUsd"
+      ],
+      "additionalProperties": false
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contentHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "stage": {
+            "enum": [
+              "planning",
+              "test-impact",
+              "review"
+            ]
+          },
+          "inputHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "contentHash",
+          "stage",
+          "inputHash"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "enum": [
+              "implementation"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "approved",
+              "denied"
+            ]
+          },
+          "decidedAt": {
+            "type": "string"
+          },
+          "bindingHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "operations": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "create-worktree",
+                    "write-source",
+                    "run-validation"
+                  ]
+                }
+              },
+              "commandAliases": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "notification-tests"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "paths",
+              "operations",
+              "commandAliases"
+            ],
+            "additionalProperties": false
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "actor",
+          "stage",
+          "decision",
+          "decidedAt",
+          "bindingHash",
+          "scope",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "schemaVersion": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "path",
+          "digest",
+          "schemaVersion"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "create-worktree",
+                  "write-source",
+                  "run-validation"
+                ]
+              }
+            },
+            "commandAliases": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "notification-tests"
+                ]
+              }
+            }
+          },
+          "required": [
+            "paths",
+            "operations",
+            "commandAliases"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "bindingHash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "worktree": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation": {
+      "anyOf": [
+        {
+          "enum": [
+            "passed",
+            "failed",
+            "timed-out",
+            "cancelled",
+            "unavailable"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "failure": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "createdAt",
+    "updatedAt",
+    "status",
+    "mode",
+    "repository",
+    "request",
+    "configHash",
+    "model",
+    "limits",
+    "skills",
+    "approvals",
+    "artifacts",
+    "scope",
+    "bindingHash",
+    "worktree",
+    "validation",
+    "failure"
+  ],
+  "additionalProperties": false
+}

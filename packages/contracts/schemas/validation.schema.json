@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "validation",
+  "type": "object",
+  "properties": {
+    "checkId": {
+      "type": "string"
+    },
+    "commandAlias": {
+      "enum": [
+        "notification-tests"
+      ]
+    },
+    "startedAt": {
+      "type": "string"
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exitCode": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed",
+        "timed-out",
+        "cancelled",
+        "unavailable"
+      ]
+    },
+    "stdoutArtifact": {
+      "type": "string"
+    },
+    "stderrArtifact": {
+      "type": "string"
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "redactionsApplied": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "checkId",
+    "commandAlias",
+    "startedAt",
+    "durationMs",
+    "exitCode",
+    "status",
+    "stdoutArtifact",
+    "stderrArtifact",
+    "truncated",
+    "redactionsApplied"
+  ],
+  "additionalProperties": false
+}

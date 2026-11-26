@@ -1,0 +1,5 @@
+{
+  "name": "@aew/cli",
+  "private": true,
+  "type": "module"
+}

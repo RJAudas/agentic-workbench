@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "config",
+  "type": "object",
+  "properties": {
+    "repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skillDirs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation": {
+      "enum": [
+        "notification-tests"
+      ]
+    },
+    "validationImage": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "openai": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "inputUsdPerMillion": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "outputUsdPerMillion": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "model",
+            "inputUsdPerMillion",
+            "outputUsdPerMillion"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "maxFiles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "maxContextBytes": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 2000000
+        },
+        "maxLogBytes": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 1000000
+        },
+        "maxEditBytes": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 1000000
+        },
+        "maxSteps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "modelTimeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 300000
+        },
+        "toolTimeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900000
+        },
+        "maxOutputTokens": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 32000
+        },
+        "maxCostUsd": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "maxFiles",
+        "maxContextBytes",
+        "maxLogBytes",
+        "maxEditBytes",
+        "maxSteps",
+        "modelTimeoutMs",
+        "toolTimeoutMs",
+        "maxOutputTokens",
+        "maxCostUsd"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "repository",
+    "skillDirs",
+    "validation",
+    "validationImage",
+    "openai",
+    "limits"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "review-artifact",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "riskFindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uncertainty": {
+            "type": "string"
+          },
+          "suggestedAction": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "severity",
+          "evidence",
+          "path",
+          "line",
+          "uncertainty",
+          "suggestedAction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unresolvedQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendedNextAction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changedFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validationResults": {
+      "type": "array",
+      "items": {
+        "$ref": "validation.schema.json"
+      }
+    },
+    "approvalHistory": {
+      "$ref": "run.schema.json#/properties/approvals"
+    },
+    "sourceRevision": {
+      "$ref": "run.schema.json#/properties/repository/properties/sha"
+    },
+    "resultRevisionOrDiffHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "summary",
+    "riskFindings",
+    "unresolvedQuestions",
+    "recommendedNextAction",
+    "changedFiles",
+    "validationResults",
+    "approvalHistory",
+    "sourceRevision",
+    "resultRevisionOrDiffHash"
+  ],
+  "additionalProperties": false
+}

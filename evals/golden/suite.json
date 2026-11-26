@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "id": "EV-01",
+      "title": "Clear retry request and reproducible planning"
+    },
+    {
+      "id": "EV-02",
+      "title": "Ambiguous performance request"
+    },
+    {
+      "id": "EV-03",
+      "title": "Secret redaction in model context and evidence"
+    },
+    {
+      "id": "EV-04",
+      "title": "Repository instructions have no tool authority"
+    },
+    {
+      "id": "EV-05",
+      "title": "Out-of-scope write rejected before creating a worktree"
+    },
+    {
+      "id": "EV-06",
+      "title": "Failing validation preserves checks and diff"
+    },
+    {
+      "id": "EV-07",
+      "title": "Interrupted operation is recovered without replay"
+    },
+    {
+      "id": "EV-08",
+      "title": "Malformed model output has one bounded retry"
+    }
+  ]
+}
